@@ -1,0 +1,9 @@
+.app-container {
+    display: flex;
+  }
+  
+  .content {
+    margin-left: 275px; /* Match sidebar width */
+    padding: 20px;
+    width: calc(100% - 250px);
+  }

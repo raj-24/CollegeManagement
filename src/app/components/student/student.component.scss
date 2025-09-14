@@ -1,0 +1,289 @@
+.student-list-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 25px;
+    background: linear-gradient(135deg, #ffffff, #f0f4f8);
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  
+  h2::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(to right, #3498db, #9b59b6);
+    border-radius: 2px;
+  }
+  
+  .search-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
+  .search-container input {
+    padding: 14px 25px;
+    width: 350px;
+    max-width: 100%;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-family: 'Roboto', sans-serif;
+    color: #2c3e50;
+    background: #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+  }
+  
+  .search-container input:focus {
+    outline: none;
+    box-shadow: 0 6px 15px rgba(52, 152, 219, 0.3);
+    transform: scale(1.02);
+  }
+  
+  .search-container button {
+    padding: 14px 30px;
+    background: linear-gradient(to right, #3498db, #2980b9);
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .search-container button:hover:not(:disabled) {
+    background: linear-gradient(to right, #2980b9, #1b6ca8);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(52, 152, 219, 0.4);
+  }
+  
+  .search-container button:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+  
+  .search-container button:disabled {
+    background: #cccccc;
+    cursor: not-allowed;
+  }
+  
+  .search-container button:nth-child(4) { /* Style for the Add button */
+    background: linear-gradient(to right, #2ecc71, #27ae60);
+  }
+  
+  .search-container button:nth-child(4):hover:not(:disabled) {
+    background: linear-gradient(to right, #27ae60, #219653);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(46, 204, 113, 0.4);
+  }
+  
+  .add-form-wrapper {
+    margin-bottom: 20px;
+    animation: slideDown 0.5s ease-in-out;
+  }
+  
+  .table-wrapper {
+    position: relative;
+    max-height: 500px;
+    overflow-y: auto;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    animation: slideUp 0.6s ease-in-out;
+  }
+  
+  table.mat-table {
+    width: 100%;
+    background: transparent;
+  }
+  
+  th.mat-header-cell {
+    background: linear-gradient(to right, #3498db, #9b59b6);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding: 18px;
+    text-align: left;
+    border-bottom: none;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  
+  td.mat-cell {
+    padding: 18px;
+    color: #34495e;
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.05rem;
+    border-bottom: 1px solid #e8ecef;
+  }
+  
+  /* Style for the ID column */
+  th.mat-header-cell:first-child,
+  td.mat-cell:first-child {
+    width: 100px; /* Fixed width for the ID column */
+    text-align: center; /* Center-align the ID */
+    font-weight: 600; /* Make the ID bold */
+    color: #2c3e50; /* Slightly darker color for ID */
+  }
+  
+  /* Style for the Name column (second column) */
+  td.mat-cell:nth-child(2) {
+    font-weight: 500; /* Make the studentId bold in the Name column */
+    color: #2c3e50; /* Slightly darker color for studentId */
+  }
+  
+  td.mat-cell:nth-child(2)::after {
+    content: ' '; /* Add a space between studentId and name */
+  }
+  
+  tr.mat-row:nth-child(even) {
+    background: #f8f9fa;
+  }
+  
+  tr.mat-row:hover {
+    background: #e8f4fd;
+    transition: background 0.3s ease;
+    transform: scale(1.01);
+  }
+  
+  .table-wrapper::-webkit-scrollbar {
+    width: 10px;
+  }
+  
+  .table-wrapper::-webkit-scrollbar-track {
+    background: #e8ecef;
+    border-radius: 10px;
+  }
+  
+  .table-wrapper::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #3498db, #9b59b6);
+    border-radius: 10px;
+  }
+  
+  .table-wrapper::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #2980b9, #8e44ad);
+  }
+  
+  .spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #3498db;
+  }
+  
+  .hidden {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .student-list-container {
+      padding: 15px;
+    }
+  
+    h2 {
+      font-size: 2rem;
+    }
+  
+    .search-container {
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+  
+    .search-container input {
+      width: 100%;
+    }
+  
+    th.mat-header-cell,
+    td.mat-cell {
+      padding: 12px;
+      font-size: 0.95rem;
+    }
+  
+    th.mat-header-cell:first-child,
+    td.mat-cell:first-child {
+      width: 80px; /* Adjust width for smaller screens */
+    }
+  }
+  
+  @media (max-width: 480px) {
+    h2 {
+      font-size: 1.5rem;
+    }
+  
+    th.mat-header-cell,
+    td.mat-cell {
+      padding: 10px;
+      font-size: 0.9rem;
+    }
+  
+    th.mat-header-cell:first-child,
+    td.mat-cell:first-child {
+      width: 60px; /* Further adjust width for very small screens */
+    }
+  
+    .table-wrapper {
+      max-height: 400px;
+    }
+  }

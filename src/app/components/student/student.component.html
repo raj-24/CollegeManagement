@@ -1,0 +1,51 @@
+<div class="student-list-container">
+  <h2>Student List</h2>
+  <div class="search-container">
+    <input type="text" [(ngModel)]="searchQuery" placeholder="Search students by name" />
+    <button (click)="searchStudents()" [disabled]="isLoading">Search</button>
+    <button (click)="resetSearch()" [disabled]="isLoading">Reset</button>
+    <button (click)="toggleAddForm()" [disabled]="isLoading">{{ showAddForm ? 'Close Form' : 'Add' }}</button>
+  </div>
+
+  <!-- Add Student Form -->
+  <div *ngIf="showAddForm" class="add-form-wrapper">
+    <app-addstudent (studentAdded)="onStudentAdded($event)" (cancel)="onCancel()"></app-addstudent>
+  </div>
+
+  <!-- Student List Table -->
+  <div class="table-wrapper">
+    <mat-spinner *ngIf="isLoading" class="spinner"></mat-spinner>
+    <table mat-table [dataSource]="students" matSort class="mat-elevation-z8" [class.hidden]="isLoading">
+      <!-- ID Column -->
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> ID </th>
+        <td mat-cell *matCellDef="let student"> {{student.studentId}} </td>
+      </ng-container>
+
+      <!-- Name Column -->
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Name </th>
+        <td mat-cell *matCellDef="let student"> {{student.name}} </td>
+      </ng-container>
+
+      <!-- Gender Column -->
+      <ng-container matColumnDef="gender">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Gender </th>
+        <td mat-cell *matCellDef="let student"> {{student.gender}} </td>
+      </ng-container>
+
+      <!-- Subjects Column -->
+      <ng-container matColumnDef="subjects">
+        <th mat-header-cell *matHeaderCellDef> Subjects </th>
+        <td mat-cell *matCellDef="let student">
+          <span *ngFor="let sub of student.subjects; let last = last">
+            {{sub.subject_name}}: {{sub.marks_obtained}}{{last ? '' : ', '}}
+          </span>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+  </div>
+</div>

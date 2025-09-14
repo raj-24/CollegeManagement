@@ -1,0 +1,79 @@
+<div class="add-student-container">
+  <h2>Add New Student</h2>
+  <div class="form-container">
+    <!-- Name -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Name</mat-label>
+      <input matInput [(ngModel)]="student.name" placeholder="Enter name" required>
+    </mat-form-field>
+
+    <!-- Age -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Age</mat-label>
+      <input matInput type="number" [(ngModel)]="student.age" placeholder="Enter age" required>
+    </mat-form-field>
+
+    <!-- Gender -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Gender</mat-label>
+      <mat-select [(ngModel)]="student.gender" required>
+        <mat-option *ngFor="let gender of genders" [value]="gender">{{gender}}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Address -->
+    <div class="address-section">
+      <h3>Address</h3>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Street</mat-label>
+        <input matInput [(ngModel)]="student.address.street" placeholder="Enter street" required>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>City</mat-label>
+        <input matInput [(ngModel)]="student.address.city" placeholder="Enter city" required>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>State</mat-label>
+        <input matInput [(ngModel)]="student.address.state" placeholder="Enter state" required>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Pincode</mat-label>
+        <input matInput [(ngModel)]="student.address.pincode" placeholder="Enter pincode" required>
+      </mat-form-field>
+    </div>
+
+    <!-- Subjects -->
+    <div class="subjects-section">
+      <h3>Subjects</h3>
+      <div class="subject-form">
+        <mat-form-field appearance="outline" class="subject-field">
+          <mat-label>Subject Name</mat-label>
+          <input matInput [(ngModel)]="newSubject.subject_name" placeholder="Enter subject name">
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="subject-field">
+          <mat-label>Subject Code</mat-label>
+          <input matInput [(ngModel)]="newSubject.subject_code" placeholder="Enter subject code">
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="subject-field">
+          <mat-label>Marks Obtained</mat-label>
+          <input matInput type="number" [(ngModel)]="newSubject.marks_obtained" placeholder="Enter marks">
+        </mat-form-field>
+        <button mat-raised-button color="primary" (click)="addSubject()" class="add-subject-btn">Add Subject</button>
+      </div>
+      <div class="subject-list">
+        <div *ngFor="let subject of student.subjects; let i = index" class="subject-item">
+          <span>{{subject.subject_name}} ({{subject.subject_code}}): {{subject.marks_obtained}}</span>
+          <button mat-icon-button color="warn" (click)="removeSubject(i)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button mat-raised-button color="warn" (click)="onCancel()">Cancel</button>
+      <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="!student.name || !student.age || !student.gender || !student.address.street || !student.address.city || !student.address.state || !student.address.pincode">Submit</button>
+    </div>
+  </div>
+</div>
